@@ -1,0 +1,46 @@
+class BogieBinarySearch {
+
+    public static boolean binarySearch(String[] bogieIds, String key) {
+        int low = 0;
+        int high = bogieIds.length - 1;
+
+        while (low <= high) {
+            int mid = (low + high) / 2;
+
+            int result = key.compareTo(bogieIds[mid]);
+
+            if (result == 0) {
+                return true;
+            } else if (result < 0) {
+                high = mid - 1;
+            } else {
+                low = mid + 1;
+            }
+        }
+        return false;
+    }
+}
+
+public class TrainConsistManagementApp {
+    public static void main(String[] args) {
+
+        String[] bogies = {"BG101","BG205","BG309","BG412","BG550"};
+
+        String search1 = "BG309";
+        System.out.println("Search " + search1 + ": " + BogieBinarySearch.binarySearch(bogies, search1));
+
+        String search2 = "BG999";
+        System.out.println("Search " + search2 + ": " + BogieBinarySearch.binarySearch(bogies, search2));
+
+        String search3 = "BG101";
+        System.out.println("Search " + search3 + ": " + BogieBinarySearch.binarySearch(bogies, search3));
+
+        String search4 = "BG550";
+        System.out.println("Search " + search4 + ": " + BogieBinarySearch.binarySearch(bogies, search4));
+
+        String[] single = {"BG101"};
+        System.out.println("Search BG101 in single array: " + BogieBinarySearch.binarySearch(single, "BG101"));
+
+        System.out.println("Program continues after binary search");
+    }
+}

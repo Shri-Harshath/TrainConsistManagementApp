@@ -1,0 +1,43 @@
+class TrainConsist {
+
+    private String[] bogieIds;
+
+    public TrainConsist(String[] bogieIds) {
+        this.bogieIds = bogieIds;
+    }
+
+    public boolean searchBogie(String key) {
+
+        if (bogieIds == null || bogieIds.length == 0) {
+            throw new IllegalStateException("Search operation failed: No bogies available in the train");
+        }
+
+        for (int i = 0; i < bogieIds.length; i++) {
+            if (bogieIds[i].equals(key)) {
+                return true;
+            }
+        }
+        return false;
+    }
+}
+
+public class TrainConsistManagementApp {
+    public static void main(String[] args) {
+
+        String[] bogies = {"BG101","BG205","BG309"};
+        TrainConsist consist1 = new TrainConsist(bogies);
+
+        System.out.println("Search BG205: " + consist1.searchBogie("BG205"));
+
+        String[] emptyBogies = {};
+        TrainConsist consist2 = new TrainConsist(emptyBogies);
+
+        try {
+            System.out.println("Search BG101: " + consist2.searchBogie("BG101"));
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println("Program continues after validation");
+    }
+}

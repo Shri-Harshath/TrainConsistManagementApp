@@ -1,0 +1,35 @@
+class BogieSearch {
+
+    public static boolean linearSearch(String[] bogieIds, String key) {
+        for (int i = 0; i < bogieIds.length; i++) {
+            if (bogieIds[i].equals(key)) {
+                return true;
+            }
+        }
+        return false;
+    }
+}
+
+public class TrainConsistManagementApp {
+    public static void main(String[] args) {
+
+        String[] bogies = {"BG101","BG205","BG309","BG412","BG550"};
+
+        String search1 = "BG309";
+        System.out.println("Search " + search1 + ": " + BogieSearch.linearSearch(bogies, search1));
+
+        String search2 = "BG999";
+        System.out.println("Search " + search2 + ": " + BogieSearch.linearSearch(bogies, search2));
+
+        String search3 = "BG101";
+        System.out.println("Search " + search3 + ": " + BogieSearch.linearSearch(bogies, search3));
+
+        String search4 = "BG550";
+        System.out.println("Search " + search4 + ": " + BogieSearch.linearSearch(bogies, search4));
+
+        String[] single = {"BG101"};
+        System.out.println("Search BG101 in single array: " + BogieSearch.linearSearch(single, "BG101"));
+
+        System.out.println("Program continues after searching");
+    }
+}

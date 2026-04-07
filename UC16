@@ -1,0 +1,56 @@
+class PassengerBogieSorter {
+
+    public static void bubbleSort(int[] capacities) {
+        int n = capacities.length;
+
+        for (int i = 0; i < n - 1; i++) {
+            for (int j = 0; j < n - i - 1; j++) {
+                if (capacities[j] > capacities[j + 1]) {
+                    int temp = capacities[j];
+                    capacities[j] = capacities[j + 1];
+                    capacities[j + 1] = temp;
+                }
+            }
+        }
+    }
+
+    public static void display(int[] capacities) {
+        for (int i = 0; i < capacities.length; i++) {
+            System.out.print(capacities[i] + " ");
+        }
+        System.out.println();
+    }
+}
+
+public class TrainConsistManagementApp {
+    public static void main(String[] args) {
+
+        int[] capacities = {72, 56, 24, 70, 60};
+
+        System.out.println("Before Sorting:");
+        PassengerBogieSorter.display(capacities);
+
+        PassengerBogieSorter.bubbleSort(capacities);
+
+        System.out.println("After Sorting:");
+        PassengerBogieSorter.display(capacities);
+
+        int[] alreadySorted = {24, 56, 60, 70, 72};
+        PassengerBogieSorter.bubbleSort(alreadySorted);
+        PassengerBogieSorter.display(alreadySorted);
+
+        int[] duplicates = {72, 56, 56, 24};
+        PassengerBogieSorter.bubbleSort(duplicates);
+        PassengerBogieSorter.display(duplicates);
+
+        int[] single = {50};
+        PassengerBogieSorter.bubbleSort(single);
+        PassengerBogieSorter.display(single);
+
+        int[] equalValues = {40, 40, 40};
+        PassengerBogieSorter.bubbleSort(equalValues);
+        PassengerBogieSorter.display(equalValues);
+
+        System.out.println("Program continues after sorting");
+    }
+}

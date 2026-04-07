@@ -1,0 +1,39 @@
+import java.util.Arrays;
+
+class BogieNameSorter {
+
+    public static void sortNames(String[] bogieNames) {
+        Arrays.sort(bogieNames);
+    }
+
+    public static void display(String[] bogieNames) {
+        System.out.println(Arrays.toString(bogieNames));
+    }
+}
+
+public class TrainConsistManagementApp {
+    public static void main(String[] args) {
+
+        String[] bogies1 = {"Sleeper","AC Chair","First Class","General","Luxury"};
+        BogieNameSorter.sortNames(bogies1);
+        BogieNameSorter.display(bogies1);
+
+        String[] bogies2 = {"Luxury","General","Sleeper","AC Chair"};
+        BogieNameSorter.sortNames(bogies2);
+        BogieNameSorter.display(bogies2);
+
+        String[] bogies3 = {"AC Chair","First Class","General"};
+        BogieNameSorter.sortNames(bogies3);
+        BogieNameSorter.display(bogies3);
+
+        String[] bogies4 = {"Sleeper","AC Chair","Sleeper","General"};
+        BogieNameSorter.sortNames(bogies4);
+        BogieNameSorter.display(bogies4);
+
+        String[] bogies5 = {"Sleeper"};
+        BogieNameSorter.sortNames(bogies5);
+        BogieNameSorter.display(bogies5);
+
+        System.out.println("Program continues after sorting");
+    }
+}
